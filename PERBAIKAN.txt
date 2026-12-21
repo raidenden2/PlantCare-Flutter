@@ -1,0 +1,29 @@
+PERBAIKAN PROJECT PERAWATAN TANAMAN
+
+Perbaikan pada versi ini:
+1. Memperbaiki test/widget_test.dart agar SharedPreferences menggunakan mock
+   melalui SharedPreferences.setMockInitialValues({}). Dengan demikian widget
+   test tidak bergantung pada plugin/penyimpanan platform asli.
+2. Menginisialisasi data format tanggal Indonesia (id_ID) di dalam test,
+   karena widget test tidak menjalankan fungsi main() aplikasi.
+3. Mengganti penantian test menjadi pumpAndSettle dengan interval 100 ms
+   setelah dependency test disiapkan, lalu memeriksa judul, dashboard, dan
+   data tanaman contoh.
+4. Menambahkan pemeriksaan mounted setelah proses load() selesai agar State
+   tidak memanggil setState jika widget sudah dilepas.
+
+Cara menjalankan pada komputer:
+1. Ekstrak ZIP dan buka folder Perawatan_Tanaman_Flutter_Web di VS Code.
+2. Jalankan:
+   flutter pub get
+   flutter analyze
+   flutter test
+   flutter run -d chrome
+
+Catatan:
+Perbaikan kode sudah diterapkan pada project. Lingkungan pengerjaan ini tidak
+menyediakan Flutter/Dart SDK, jadi flutter test dan flutter analyze belum dapat
+dijalankan di sini. Jalankan perintah di atas untuk verifikasi akhir.
+
+
+Versi 4: layout kartu statistik dashboard dibuat responsif dengan Expanded, maxLines, dan TextOverflow.ellipsis untuk mencegah Row overflow pada lebar terbatas.
